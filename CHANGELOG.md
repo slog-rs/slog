@@ -6,6 +6,9 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased]
 
+### Added
+* Implement slog::Value for `std::sync::LazyLock` (PR #365, by @TheJokr)
+
 ### Fixed
 * Restore the deprecated `slog_record!` macro as an alias for `record!`.
 * Get `anyhow` working with `-Zminimal-versions`: `AsRef` impl was not present in 1.0.0
