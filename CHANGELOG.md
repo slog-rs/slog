@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ### Added
 * Implement slog::Value for `std::sync::LazyLock` (PR #365, by @TheJokr)
+  * Implement slog::Value for `std::cell::LazyCell`
 
 ### Fixed
 * Restore the deprecated `slog_record!` macro as an alias for `record!`.
