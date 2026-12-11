@@ -1,6 +1,7 @@
 use crate::{
     AsFmtSerializer, Discard, Drain, Logger, Never, OwnedKVList, Record, KV,
 };
+use alloc::string::ToString;
 
 // Separate module to test lack of imports
 mod no_imports {
@@ -549,4 +550,19 @@ fn can_hash_keys() {
         allow(clippy::useless_conversion)
     )]
     let _tab: HashSet<Key> = ["foo"].iter().map(|&k| k.into()).collect();
+}
+
+#[test]
+fn slog_record_alias_regression_pr369() {
+    let message = format_args!("message");
+    let record1 =
+        crate::record!(crate::Level::Info, "tag", &message, crate::b!(),);
+    #[allow(deprecated)] // point of the test
+    let record2 =
+        crate::slog_record!(crate::Level::Info, "tag", &message, crate::b!(),);
+    for record in [record1, record2] {
+        assert_eq!(record.level(), crate::Level::Info);
+        assert_eq!(record.tag(), "tag");
+        assert_eq!(record.msg().to_string(), "message");
+    }
 }

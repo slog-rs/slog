@@ -501,7 +501,7 @@ macro_rules! record(
 )]
 /// Create `Record` at the given code location (alias)
 macro_rules! slog_record(
-    ($($arg:tt)*) => ($crate::record_static!($($arg)*));
+    ($($arg:tt)*) => ($crate::record!($($arg)*));
 );
 
 /// Log message a logging record
