@@ -8,6 +8,16 @@
 #[cfg(test)]
 mod tests {
     #[test]
+    fn test_slog_record_alias() {
+        let message = format_args!("message");
+        let record =
+            slog::slog_record!(slog::Level::Info, "tag", &message, slog::b!(),);
+        assert_eq!(record.level(), slog::Level::Info);
+        assert_eq!(record.tag(), "tag");
+        assert_eq!(record.msg().to_string(), "message");
+    }
+
+    #[test]
     fn test_key_values() {
         // checks if the built-in macros are correctly resolved.
 
