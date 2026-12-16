@@ -6,14 +6,18 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased]
 
+### 2.8.3 - 2026-12-15
+Implement `slog::Value` for `std::sync::LazyLock`
+
 ### Added
 * Implement slog::Value for `std::sync::LazyLock` (PR #365, by @TheJokr)
   * Implement slog::Value for `std::cell::LazyCell`
 
 ### Fixed
-* Restore the deprecated `slog_record!` macro as an alias for `record!`.
-* Get `anyhow` working with `-Zminimal-versions`: `AsRef` impl was not present in 1.0.0
+* Restore the deprecated `slog_record!` macro as an alias for `record!` (PR #369, by @Manoj7ar)
+* Get `anyhow` working with `-Zminimal-versions` (`AsRef` impl was not present in 1.0.0)
   * Does not work on nightly rust due to a bug in anyhow v1.0.0.
+* When using `feature = "dynamic-keys"`, avoid allocations in `From<Key> for String` when the `Key` is already owned (PR #366, by @tisonkun)
 * ci: Fix testing `-Zminimal-versions` with non-default features
 * ci: Use MSRV-aware resolver to avoid dependency breakage on old Rust versions
 
