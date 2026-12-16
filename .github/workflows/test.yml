@@ -82,6 +82,9 @@ jobs:
       - uses: taiki-e/install-action@v2
         with:
           tool: cargo-minimal-versions,cargo-hack
+      - uses: Swatinem/rust-cache@v2
+        with:
+          cache-bin: false
       - name: Check
         run: |
           cargo check --all-targets --verbose --no-default-features --features "${{ matrix.features }}"
