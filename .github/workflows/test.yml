@@ -85,6 +85,14 @@ jobs:
       - uses: Swatinem/rust-cache@v2
         with:
           cache-bin: false
+      - name: Pin MSRV-compatible versions
+        if: ${{ contains(matrix.rust, '1.') }}  # ignored for non-pinned versions
+        env:
+          # this option is where the magic happens
+          CARGO_RESOLVER_INCOMPATIBLE_RUST_VERSIONS: fallback
+        run: |
+          rm -f Cargo.lock
+          cargo +stable update
       - name: Check
         run: |
           cargo check --all-targets --verbose --no-default-features --features "${{ matrix.features }}"
