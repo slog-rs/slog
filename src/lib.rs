@@ -103,8 +103,8 @@
 //!
 //! ## Where to start
 //!
-//! [`Drain`](trait.Drain.html), [`Logger`](struct.Logger.html) and
-//! [`log` macro](macro.log.html) are the most important elements of
+//! [`Drain`], [`Logger`] and
+//! [`log` macro](log!) are the most important elements of
 //! slog. Make sure to read their respective documentation
 //!
 //! Typically the biggest problem is creating a `Drain`
@@ -251,7 +251,7 @@
 //! info!(root, "formatted: {}", 1; "log-key" => true);
 //! ```
 //!
-//! See more information about format at [`log`](macro.log.html).
+//! See more information about format at [`log!`].
 //!
 //! ### `slog-streamer` is gone
 //!
@@ -3100,7 +3100,7 @@ where
 /// Types that implement this trait have custom serialization in the
 /// structured part of the log macros. Without an implementation of `Value` for
 /// your type you must emit using either the `?` "debug", `#?` "pretty-debug",
-/// `%` "display", `#%` "alternate display" or [`SerdeValue`](trait.SerdeValue.html)
+/// `%` "display", `#%` "alternate display" or [`SerdeValue`]
 /// (if you have the `nested-values` feature enabled) formatters.
 ///
 /// # Example
@@ -3116,7 +3116,7 @@ where
 /// }
 /// ```
 ///
-/// See also [`KV`](trait.KV.html) for formatting both the key and value.
+/// See also [`KV`] for formatting both the key and value.
 pub trait Value {
     /// Serialize self into `Serializer`
     ///
@@ -3765,9 +3765,9 @@ where
 /// }
 /// ```
 ///
-/// See also [`Value`](trait.Value.html), which allows you to customize just
+/// See also [`Value`], which allows you to customize just
 /// the right hand side of the `=>` structure macro, and (if you have the
-/// `nested-values` feature enabled) [`SerdeValue`](trait.SerdeValue.html)
+/// `nested-values` feature enabled) [`SerdeValue`]
 /// which allows emitting anything serde can emit.
 pub trait KV {
     /// Serialize self into `Serializer`
